@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - AURA</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        @media (max-width: 900px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .payment-box {
+            border: 1px solid var(--card-border);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: rgba(255,255,255,0.01);
+        }
+        .payment-box i {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+        .payment-box.active {
+            border-color: var(--gold);
+            background: var(--gold-glow);
+            color: var(--gold);
+        }
+        .payment-box.active i {
+            color: var(--gold);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dynamic Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo" onclick="location.href='index.html'">AURA</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Shop</a></li>
+            <li><a href="orders.html">My Orders</a></li>
+            <li><a href="dashboard.html">Admin Panel</a></li>
+        </ul>
+        <div class="nav-icons">
+            <div id="auth-status-container" style="display: flex; align-items: center; gap: 15px;">
+                <a href="login.html" class="btn-gold-outline" style="padding: 8px 18px; font-size: 0.75rem;">Login</a>
+            </div>
+            <div class="cart-icon-wrapper" onclick="location.href='cart.html'">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-badge" id="global-cart-badge">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Workspace -->
+    <section class="section">
+        <div class="section-title-wrapper" style="text-align: left; margin-bottom: 40px;">
+            <p class="section-subtitle">Secure Checkout</p>
+            <h2 class="section-title">Shipping & Payment</h2>
+        </div>
+
+        <div class="checkout-layout">
+            <!-- Left Panel: Delivery Details & Payment -->
+            <div class="glass-container" style="padding: 35px;">
+                <form id="checkout-form">
+                    <h3 class="summary-title" style="border-bottom: none; padding-bottom: 0; margin-bottom: 20px;">Shipping Information</h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="ship-name">Recipient Name</label>
+                        <input type="text" id="ship-name" class="form-input" placeholder="Rahul Sharma" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="ship-address">Shipping Address</label>
+                        <input type="text" id="ship-address" class="form-input" placeholder="e.g. KPHB Colony" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="ship-city">City</label>
+                        <input type="text" id="ship-city" class="form-input" placeholder="e.g. Hyderabad" required>
+                    </div>
+
+                    <h3 class="summary-title" style="border-bottom: none; padding-bottom: 0; margin-top: 40px; margin-bottom: 20px;">Payment Method</h3>
+                    <div class="payment-options">
+                        <div class="payment-box active" onclick="selectPayment('UPI', this)">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                            <div style="font-size: 0.75rem; font-weight: 600;">UPI</div>
+                        </div>
+                        <div class="payment-box" onclick="selectPayment('Credit Card', this)">
+                            <i class="fa-regular fa-credit-card"></i>
+                            <div style="font-size: 0.75rem; font-weight: 600;">Credit Card</div>
+                        </div>
+                        <div class="payment-box" onclick="selectPayment('Debit Card', this)">
+                            <i class="fa-solid fa-credit-card"></i>
+                            <div style="font-size: 0.75rem; font-weight: 600;">Debit Card</div>
+                        </div>
+                        <div class="payment-box" onclick="selectPayment('Cash on Delivery', this)">
+                            <i class="fa-solid fa-hand-holding-dollar"></i>
+                            <div style="font-size: 0.75rem; font-weight: 600;">COD</div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right Panel: Order Review -->
+            <div class="glass-container" style="padding: 35px; height: fit-content;">
+                <h3 class="summary-title">Summary Review</h3>
+                <div id="checkout-items-list" style="max-height: 250px; overflow-y: auto; margin-bottom: 20px; border-bottom: 1px solid var(--card-border); padding-bottom: 15px;">
+                    <!-- Items summaries populated here -->
+                </div>
+                <div class="summary-row">
+                    <span>Order Subtotal</span>
+                    <span id="checkout-subtotal">₹0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery</span>
+                    <span style="color: var(--success);">FREE</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Grand Total</span>
+                    <span class="total-price" id="checkout-grand-total">₹0</span>
+                </div>
+                <button type="button" class="btn btn-primary checkout-btn" id="place-order-btn" onclick="submitOrder()">Place Order</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-rich glass-container">
+        <div class="footer-columns">
+            <div class="footer-col">
+                <h4>ONLINE SHOPPING</h4>
+                <ul>
+                    <li><a href="products.html?category=Men%27s+Clothing">Men's Clothing</a></li>
+                    <li><a href="products.html?category=Women%27s+Clothing">Women's Clothing</a></li>
+                    <li><a href="products.html?category=Kids+Clothing">Kids Clothing</a></li>
+                    <li><a href="products.html?category=Softboy+Collection">Softboy Collection</a></li>
+                    <li><a href="products.html?category=Jewellery">Jewellery</a></li>
+                    <li><a href="products.html?category=Accessories">Accessories</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>CUSTOMER POLICIES</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">T&C</a></li>
+                    <li><a href="#">Terms Of Use</a></li>
+                    <li><a href="#">Track Orders</a></li>
+                    <li><a href="#">Shipping & Delivery</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>EXPERIENCE AURA APP</h4>
+                <div class="app-buttons" style="display: flex; gap: 10px; margin-top: 15px;">
+                    <a href="#" class="btn-app" style="border: 1px solid var(--card-border); padding: 8px 12px; border-radius: 4px; display: flex; align-items: center; gap: 8px; font-size: 0.75rem; color: #fff; text-decoration: none;"><i class="fa-brands fa-google-play" style="color: var(--gold); font-size: 1rem;"></i> Google Play</a>
+                    <a href="#" class="btn-app" style="border: 1px solid var(--card-border); padding: 8px 12px; border-radius: 4px; display: flex; align-items: center; gap: 8px; font-size: 0.75rem; color: #fff; text-decoration: none;"><i class="fa-brands fa-apple" style="color: var(--gold); font-size: 1rem;"></i> App Store</a>
+                </div>
+                <h4 style="margin-top: 25px;">KEEP IN TOUCH</h4>
+                <div class="social-links" style="display: flex; gap: 15px; margin-top: 10px; font-size: 1.2rem;">
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <div class="guarantee-box" style="display: flex; gap: 15px; align-items: center; margin-bottom: 20px;">
+                    <i class="fa-solid fa-award" style="font-size: 2.2rem; color: var(--gold);"></i>
+                    <div>
+                        <h5 style="color:#fff; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px;">100% ORIGINAL</h5>
+                        <p style="font-size: 0.7rem; color: var(--text-muted);">guarantee for all products at aura.com</p>
+                    </div>
+                </div>
+                <div class="guarantee-box" style="display: flex; gap: 15px; align-items: center;">
+                    <i class="fa-solid fa-arrow-rotate-left" style="font-size: 2.2rem; color: var(--gold);"></i>
+                    <div>
+                        <h5 style="color:#fff; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px;">EASY 14 DAYS RETURN</h5>
+                        <p style="font-size: 0.7rem; color: var(--text-muted);">& exchanges policy for easy shopping</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 <span>AURA</span> Fashion Store. All Rights Reserved. Inspired by premium shopping layouts.</p>
+        </div>
+    </footer>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        const sessionUser = getSessionUser();
+        let cartItems = [];
+        let selectedPaymentMethod = "UPI";
+        let orderTotal = 0;
+
+        if (!sessionUser) {
+            window.location.href = 'login.html';
+        }
+
+        async function initCheckout() {
+            // Populate shipping details
+            document.getElementById('ship-name').value = sessionUser.full_name || '';
+            document.getElementById('ship-address').value = sessionUser.address || '';
+            document.getElementById('ship-city').value = sessionUser.city || '';
+
+            try {
+                // Fetch cart items to verify total
+                const res = await fetch(`${API_BASE_URL}cart/`);
+                if (res.ok) {
+                    const allItems = await res.json();
+                    cartItems = allItems.filter(item => item.customer_name === sessionUser.full_name);
+                    
+                    if (cartItems.length === 0) {
+                        showToast("Your cart is empty. Redirecting to shop...", "error");
+                        setTimeout(() => window.location.href = 'products.html', 1500);
+                        return;
+                    }
+                    
+                    renderOrderSummary(cartItems);
+                }
+            } catch (err) {
+                console.error(err);
+                showToast("Failed to load cart items for checkout", "error");
+            }
+        }
+
+        function renderOrderSummary(items) {
+            const list = document.getElementById('checkout-items-list');
+            list.innerHTML = '';
+            orderTotal = 0;
+
+            items.forEach(item => {
+                orderTotal += item.total_price;
+                const div = document.createElement('div');
+                div.style.display = 'flex';
+                div.style.justify = 'space-between';
+                div.style.marginBottom = '10px';
+                div.style.fontSize = '0.85rem';
+                div.innerHTML = `
+                    <span style="color: var(--text-muted);">${item.product_name} x ${item.quantity}</span>
+                    <span style="font-weight:600;">₹${item.total_price.toFixed(0)}</span>
+                `;
+                list.appendChild(div);
+            });
+
+            document.getElementById('checkout-subtotal').textContent = `₹${orderTotal.toFixed(0)}`;
+            document.getElementById('checkout-grand-total').textContent = `₹${orderTotal.toFixed(0)}`;
+        }
+
+        function selectPayment(method, element) {
+            selectedPaymentMethod = method;
+            document.querySelectorAll('.payment-box').forEach(box => box.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        async function submitOrder() {
+            const shipName = document.getElementById('ship-name').value.trim();
+            const shipAddress = document.getElementById('ship-address').value.trim();
+            const shipCity = document.getElementById('ship-city').value.trim();
+
+            if (!shipName || !shipAddress || !shipCity) {
+                showToast("Please fill all shipping details", "error");
+                return;
+            }
+
+            const today = new Date();
+            const orderDateStr = today.toISOString().split('T')[0]; // Format: YYYY-MM-DD
+            
+            // Payment status logic
+            // Non-COD = Paid instantly, COD = Pending payment
+            const paymentStatus = selectedPaymentMethod === "Cash on Delivery" ? "Pending" : "Paid";
+
+            const orderPayload = {
+                customer_name: sessionUser.full_name,
+                order_date: orderDateStr,
+                total_amount: orderTotal,
+                payment_method: selectedPaymentMethod,
+                payment_status: paymentStatus,
+                delivery_status: "Processing"
+            };
+
+            const btn = document.getElementById('place-order-btn');
+            btn.disabled = true;
+            btn.textContent = "Processing...";
+
+            try {
+                // 1. Post Order
+                const res = await fetch(`${API_BASE_URL}orders/add/`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(orderPayload)
+                });
+
+                if (res.ok) {
+                    showToast("Order placed successfully!", "success");
+                    
+                    // 2. Clear current customer's cart
+                    // Execute parallel or serial delete statements for each cart item
+                    for (const item of cartItems) {
+                        await fetch(`${API_BASE_URL}cart/delete/${item.cart_id}/`, {
+                            method: 'DELETE'
+                        });
+                    }
+
+                    updateGlobalCartBadge(0);
+                    setTimeout(() => window.location.href = 'orders.html', 1500);
+                } else {
+                    const data = await res.json();
+                    showToast(data.error || "Order placement failed", "error");
+                    btn.disabled = false;
+                    btn.textContent = "Place Order";
+                }
+            } catch (err) {
+                console.error(err);
+                showToast("Failed to place order. Connection error.", "error");
+                btn.disabled = false;
+                btn.textContent = "Place Order";
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', initCheckout);
+    </script>
+</body>
+</html>

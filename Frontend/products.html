@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Collection - AURA</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .shop-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 40px;
+        }
+        @media (max-width: 768px) {
+            .shop-layout {
+                grid-template-columns: 1fr;
+            }
+            .filter-sidebar {
+                position: static;
+            }
+        }
+        .filter-sidebar {
+            padding: 25px;
+            height: fit-content;
+        }
+        .filter-title {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 10px;
+        }
+        .filter-section {
+            margin-bottom: 25px;
+        }
+        .filter-section-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .filter-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .filter-item {
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .filter-item:hover, .filter-item.active {
+            color: var(--gold);
+        }
+        .filter-item .count {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+        }
+        .size-btn {
+            border: 1px solid var(--card-border);
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.02);
+            color: var(--text-main);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .size-btn.active, .size-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: var(--gold-glow);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dynamic Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo" onclick="location.href='index.html'">AURA</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html" class="active">Shop</a></li>
+            <li><a href="orders.html">My Orders</a></li>
+            <li><a href="dashboard.html">Admin Panel</a></li>
+        </ul>
+        <div class="nav-icons">
+            <div id="auth-status-container" style="display: flex; align-items: center; gap: 15px;">
+                <a href="login.html" class="btn-gold-outline" style="padding: 8px 18px; font-size: 0.75rem;">Login</a>
+            </div>
+            <div class="cart-icon-wrapper" onclick="location.href='cart.html'">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-badge" id="global-cart-badge">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Shop Workspace -->
+    <section class="section">
+        <div class="search-container" style="margin-bottom: 40px; max-width: 100%;">
+            <input type="text" id="shop-search-input" class="search-input" placeholder="Search product name, category, or brand...">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        </div>
+
+        <div class="shop-layout">
+            <!-- Filter Sidebar -->
+            <aside class="glass-container filter-sidebar">
+                <h3 class="filter-title">Filters</h3>
+                
+                <!-- Category Filter -->
+                <div class="filter-section">
+                    <h4 class="filter-section-title">Categories</h4>
+                    <ul class="filter-list" id="category-filter-list">
+                        <li class="filter-item active" data-category="all">
+                            <span>All Products</span>
+                        </li>
+                        <!-- Loaded dynamically -->
+                    </ul>
+                </div>
+
+                <!-- Brand Filter -->
+                <div class="filter-section">
+                    <h4 class="filter-section-title">Brands</h4>
+                    <ul class="filter-list" id="brand-filter-list">
+                        <li class="filter-item active" data-brand="all">
+                            <span>All Brands</span>
+                        </li>
+                        <!-- Loaded dynamically -->
+                    </ul>
+                </div>
+
+                <!-- Price Range Filter -->
+                <div class="filter-section">
+                    <h4 class="filter-section-title">Price Range</h4>
+                    <ul class="filter-list" id="price-filter-list">
+                        <li class="filter-item active" data-price="all"><span>All Prices</span></li>
+                        <li class="filter-item" data-price="under-1000"><span>Under ₹1,000</span></li>
+                        <li class="filter-item" data-price="1000-3000"><span>₹1,000 - ₹3,000</span></li>
+                        <li class="filter-item" data-price="3000-5000"><span>₹3,000 - ₹5,000</span></li>
+                        <li class="filter-item" data-price="above-5000"><span>Over ₹5,000</span></li>
+                    </ul>
+                </div>
+
+                <!-- Size Filter -->
+                <div class="filter-section">
+                    <h4 class="filter-section-title">Sizes</h4>
+                    <div id="size-filter-container" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Product Showcase Grid -->
+            <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 1px solid var(--card-border);">
+                    <p style="font-size: 0.85rem; color: var(--text-muted);" id="product-count-display">Showing 0 products</p>
+                    <div>
+                        <select id="sort-selector" class="form-input" style="padding: 8px 15px; width: 220px; font-size: 0.8rem; background: rgba(0,0,0,0.2);">
+                            <option value="default">Default Sorting</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="brand-az">Brand: A to Z</option>
+                            <option value="stock-high">Popularity (High Stock)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="products-grid" id="shop-products-grid">
+                    <!-- Products dynamically populated here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-rich glass-container">
+        <div class="footer-columns">
+            <div class="footer-col">
+                <h4>ONLINE SHOPPING</h4>
+                <ul>
+                    <li><a href="products.html?category=Men%27s+Clothing">Men's Clothing</a></li>
+                    <li><a href="products.html?category=Women%27s+Clothing">Women's Clothing</a></li>
+                    <li><a href="products.html?category=Kids+Clothing">Kids Clothing</a></li>
+                    <li><a href="products.html?category=Softboy+Collection">Softboy Collection</a></li>
+                    <li><a href="products.html?category=Jewellery">Jewellery</a></li>
+                    <li><a href="products.html?category=Accessories">Accessories</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>CUSTOMER POLICIES</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">T&C</a></li>
+                    <li><a href="#">Terms Of Use</a></li>
+                    <li><a href="#">Track Orders</a></li>
+                    <li><a href="#">Shipping & Delivery</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>EXPERIENCE AURA APP</h4>
+                <div class="app-buttons" style="display: flex; gap: 10px; margin-top: 15px;">
+                    <a href="#" class="btn-app" style="border: 1px solid var(--card-border); padding: 8px 12px; border-radius: 4px; display: flex; align-items: center; gap: 8px; font-size: 0.75rem; color: #fff; text-decoration: none;"><i class="fa-brands fa-google-play" style="color: var(--gold); font-size: 1rem;"></i> Google Play</a>
+                    <a href="#" class="btn-app" style="border: 1px solid var(--card-border); padding: 8px 12px; border-radius: 4px; display: flex; align-items: center; gap: 8px; font-size: 0.75rem; color: #fff; text-decoration: none;"><i class="fa-brands fa-apple" style="color: var(--gold); font-size: 1rem;"></i> App Store</a>
+                </div>
+                <h4 style="margin-top: 25px;">KEEP IN TOUCH</h4>
+                <div class="social-links" style="display: flex; gap: 15px; margin-top: 10px; font-size: 1.2rem;">
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <div class="guarantee-box" style="display: flex; gap: 15px; align-items: center; margin-bottom: 20px;">
+                    <i class="fa-solid fa-award" style="font-size: 2.2rem; color: var(--gold);"></i>
+                    <div>
+                        <h5 style="color:#fff; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px;">100% ORIGINAL</h5>
+                        <p style="font-size: 0.7rem; color: var(--text-muted);">guarantee for all products at aura.com</p>
+                    </div>
+                </div>
+                <div class="guarantee-box" style="display: flex; gap: 15px; align-items: center;">
+                    <i class="fa-solid fa-arrow-rotate-left" style="font-size: 2.2rem; color: var(--gold);"></i>
+                    <div>
+                        <h5 style="color:#fff; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px;">EASY 14 DAYS RETURN</h5>
+                        <p style="font-size: 0.7rem; color: var(--text-muted);">& exchanges policy for easy shopping</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 <span>AURA</span> Fashion Store. All Rights Reserved. Inspired by premium shopping layouts.</p>
+        </div>
+    </footer>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        // Shop Controller logic inside products.html
+        let allProducts = [];
+        let activeCategory = "all";
+        let activeBrand = "all";
+        let activePriceRange = "all";
+        let selectedSizes = [];
+        let searchKeyword = "";
+
+        // Parse query params (e.g. ?category=Accessories or ?search=Denim)
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('category')) {
+            activeCategory = urlParams.get('category');
+        }
+        if (urlParams.has('search')) {
+            searchKeyword = urlParams.get('search').toLowerCase();
+            document.getElementById('shop-search-input').value = urlParams.get('search');
+        }
+
+        async function initShop() {
+            try {
+                // Fetch categories
+                const catRes = await fetch(`${API_BASE_URL}categories/`);
+                if (catRes.ok) {
+                    const categories = await catRes.json();
+                    renderCategoryFilters(categories);
+                }
+
+                // Fetch products
+                const prodRes = await fetch(`${API_BASE_URL}products/`);
+                if (prodRes.ok) {
+                    allProducts = await prodRes.json();
+                    renderBrandFilters(allProducts);
+                    renderPriceFilters();
+                    renderSizeFilters(allProducts);
+                    filterAndRenderProducts();
+                }
+            } catch (err) {
+                console.error(err);
+                showToast("Failed to connect to Django APIs.", "error");
+            }
+        }
+
+        function renderCategoryFilters(categories) {
+            const list = document.getElementById('category-filter-list');
+            // Clear existing except 'All'
+            list.innerHTML = `<li class="filter-item ${activeCategory === 'all' ? 'active' : ''}" data-category="all"><span>All Products</span></li>`;
+            
+            categories.forEach(cat => {
+                const isActive = activeCategory === cat.category_name;
+                const li = document.createElement('li');
+                li.className = `filter-item ${isActive ? 'active' : ''}`;
+                li.dataset.category = cat.category_name;
+                li.innerHTML = `<span>${cat.category_name}</span>`;
+                list.appendChild(li);
+            });
+
+            // Re-bind listeners
+            list.querySelectorAll('.filter-item').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    list.querySelectorAll('.filter-item').forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+                    activeCategory = item.dataset.category;
+                    filterAndRenderProducts();
+                });
+            });
+        }
+
+        function renderBrandFilters(products) {
+            const list = document.getElementById('brand-filter-list');
+            list.innerHTML = `<li class="filter-item ${activeBrand === 'all' ? 'active' : ''}" data-brand="all"><span>All Brands</span></li>`;
+            
+            // Extract unique brands
+            const brands = [...new Set(products.map(p => p.brand))].filter(Boolean);
+            
+            brands.forEach(brand => {
+                const isActive = activeBrand === brand;
+                const li = document.createElement('li');
+                li.className = `filter-item ${isActive ? 'active' : ''}`;
+                li.dataset.brand = brand;
+                li.innerHTML = `<span>${brand}</span>`;
+                list.appendChild(li);
+            });
+
+            // Re-bind listeners
+            list.querySelectorAll('.filter-item').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    list.querySelectorAll('.filter-item').forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+                    activeBrand = item.dataset.brand;
+                    filterAndRenderProducts();
+                });
+            });
+        }
+
+        function renderPriceFilters() {
+            const list = document.getElementById('price-filter-list');
+            list.querySelectorAll('.filter-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    list.querySelectorAll('.filter-item').forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+                    activePriceRange = item.dataset.price;
+                    filterAndRenderProducts();
+                });
+            });
+        }
+
+        function renderSizeFilters(products) {
+            const container = document.getElementById('size-filter-container');
+            container.innerHTML = '';
+            
+            // Extract unique sizes
+            const sizes = [...new Set(products.map(p => p.size))].filter(Boolean).sort();
+            
+            sizes.forEach(size => {
+                const btn = document.createElement('button');
+                btn.className = 'size-btn';
+                btn.textContent = size;
+                
+                btn.addEventListener('click', () => {
+                    btn.classList.toggle('active');
+                    if (btn.classList.contains('active')) {
+                        selectedSizes.push(size);
+                    } else {
+                        selectedSizes = selectedSizes.filter(s => s !== size);
+                    }
+                    filterAndRenderProducts();
+                });
+                container.appendChild(btn);
+            });
+        }
+
+        function filterAndRenderProducts() {
+            let filtered = [...allProducts];
+
+            // 1. Filter by category
+            if (activeCategory !== 'all') {
+                filtered = filtered.filter(p => p.category === activeCategory);
+            }
+
+            // 2. Filter by brand
+            if (activeBrand !== 'all') {
+                filtered = filtered.filter(p => p.brand === activeBrand);
+            }
+
+            // 3. Filter by price range
+            if (activePriceRange !== 'all') {
+                if (activePriceRange === 'under-1000') {
+                    filtered = filtered.filter(p => p.price < 1000);
+                } else if (activePriceRange === '1000-3000') {
+                    filtered = filtered.filter(p => p.price >= 1000 && p.price <= 3000);
+                } else if (activePriceRange === '3000-5000') {
+                    filtered = filtered.filter(p => p.price >= 3000 && p.price <= 5000);
+                } else if (activePriceRange === 'above-5000') {
+                    filtered = filtered.filter(p => p.price > 5000);
+                }
+            }
+
+            // 4. Filter by sizes
+            if (selectedSizes.length > 0) {
+                filtered = filtered.filter(p => selectedSizes.includes(p.size));
+            }
+
+            // 5. Filter by search input
+            if (searchKeyword) {
+                filtered = filtered.filter(p => 
+                    p.product_name.toLowerCase().includes(searchKeyword) ||
+                    p.brand.toLowerCase().includes(searchKeyword) ||
+                    p.category.toLowerCase().includes(searchKeyword)
+                );
+            }
+
+            // 6. Sort products
+            const sortBy = document.getElementById('sort-selector').value;
+            if (sortBy === 'price-low') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortBy === 'price-high') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sortBy === 'brand-az') {
+                filtered.sort((a, b) => a.brand.localeCompare(b.brand));
+            } else if (sortBy === 'stock-high') {
+                filtered.sort((a, b) => b.stock - a.stock);
+            }
+
+            renderProducts(filtered);
+        }
+
+        function renderProducts(products) {
+            const grid = document.getElementById('shop-products-grid');
+            document.getElementById('product-count-display').textContent = `Showing ${products.length} product(s)`;
+            
+            if (products.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 60px 0; color: var(--text-muted);">
+                        <i class="fa-solid fa-face-frown" style="font-size: 3rem; color: var(--gold); margin-bottom: 20px;"></i>
+                        <h3 style="font-family: var(--font-heading); color: #fff; margin-bottom: 10px;">No Products Found</h3>
+                        <p>Try refining your search keyword or switching category filters.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = '';
+            products.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'glass-card product-card';
+                
+                const isOutOfStock = p.stock <= 0;
+                const stockText = isOutOfStock ? 'Out of Stock' : 'In Stock';
+                const stockClass = isOutOfStock ? 'out-of-stock' : '';
+                
+                card.innerHTML = `
+                    <div class="product-img-wrapper">
+                        <img src="${p.image_url}" alt="${p.product_name}" class="product-img" onerror="this.src='https://images.unsplash.com/photo-1543087903-1ac2ec7aa8c5?w=500&q=80'">
+                        <span class="product-badge">${p.category}</span>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <p class="product-brand">${p.brand} (Size: ${p.size} | Color: ${p.color})</p>
+                            <h3 class="product-name" title="${p.product_name}">${p.product_name}</h3>
+                        </div>
+                        <div>
+                            <div class="product-meta">
+                                <span class="product-price">₹${p.price.toFixed(0)}</span>
+                                <span class="product-stock ${stockClass}">${stockText} (${p.stock} left)</span>
+                            </div>
+                            <button class="product-action-btn" onclick="handleAddToCart('${p.product_name}', ${p.price})" ${isOutOfStock ? 'disabled style="border-color: #555; color: #555; cursor: not-allowed;"' : ''}>
+                                ${isOutOfStock ? 'Unavailable' : 'Add to Bag'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Live search listener
+        document.getElementById('shop-search-input').addEventListener('input', (e) => {
+            searchKeyword = e.target.value.toLowerCase().trim();
+            filterAndRenderProducts();
+        });
+
+        // Sorting selector listener
+        document.getElementById('sort-selector').addEventListener('change', () => {
+            filterAndRenderProducts();
+        });
+
+        // Initial setup
+        window.addEventListener('DOMContentLoaded', initShop);
+    </script>
+</body>
+</html>

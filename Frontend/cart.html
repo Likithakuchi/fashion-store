@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Bag - AURA</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Dynamic Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo" onclick="location.href='index.html'">AURA</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Shop</a></li>
+            <li><a href="orders.html">My Orders</a></li>
+            <li><a href="dashboard.html">Admin Panel</a></li>
+        </ul>
+        <div class="nav-icons">
+            <div id="auth-status-container" style="display: flex; align-items: center; gap: 15px;">
+                <a href="login.html" class="btn-gold-outline" style="padding: 8px 18px; font-size: 0.75rem;">Login</a>
+            </div>
+            <div class="cart-icon-wrapper" onclick="location.href='cart.html'">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-badge" id="global-cart-badge">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Layout Workspace -->
+    <section class="section">
+        <div class="section-title-wrapper" style="text-align: left; margin-bottom: 40px;">
+            <p class="section-subtitle">Shopping Bag</p>
+            <h2 class="section-title">Selected Apparel</h2>
+        </div>
+
+        <div id="cart-container-layout" class="cart-layout" style="display: none;">
+            <!-- Cart Items Grid -->
+            <div class="glass-container cart-items-wrapper">
+                <div id="cart-items-list">
+                    <!-- Dynamic Cart Items -->
+                </div>
+            </div>
+
+            <!-- Cart Subtotal / Checkout Summary -->
+            <div class="glass-container cart-summary">
+                <h3 class="summary-title">Order Summary</h3>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">₹0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery Charges</span>
+                    <span style="color: var(--success);">FREE</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total Amount</span>
+                    <span class="total-price" id="cart-total-amount">₹0</span>
+                </div>
+                <button class="btn btn-primary checkout-btn" onclick="goToCheckout()">Proceed to Checkout</button>
+            </div>
+        </div>
+
+        <!-- Empty Cart Visual -->
+        <div id="cart-empty-view" style="text-align: center; padding: 80px 20px;">
+            <i class="fa-solid fa-bag-shopping" style="font-size: 4rem; color: var(--gold); margin-bottom: 25px; animation: pulse 2s infinite;"></i>
+            <h3 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 10px;">Your Bag is Empty</h3>
+            <p style="color: var(--text-muted); margin-bottom: 30px;">Add items to your cart from our shop page to start your style journey.</p>
+            <a href="products.html" class="btn btn-primary">Browse Shop</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-rich glass-container">
+        <div class="footer-columns">
+            <div class="footer-col">
+                <h4>ONLINE SHOPPING</h4>
+                <ul>
+                    <li><a href="products.html?category=Men%27s+Clothing">Men's Clothing</a></li>
+                    <li><a href="products.html?category=Women%27s+Clothing">Women's Clothing</a></li>
+                    <li><a href="products.html?category=Kids+Clothing">Kids Clothing</a></li>
+                    <li><a href="products.html?category=Softboy+Collection">Softboy Collection</a></li>
+                    <li><a href="products.html?category=Jewellery">Jewellery</a></li>
+                    <li><a href="products.html?category=Accessories">Accessories</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>CUSTOMER POLICIES</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">T&C</a></li>
+                    <li><a href="#">Terms Of Use</a></li>
+                    <li><a href="#">Track Orders</a></li>
+                    <li><a href="#">Shipping & Delivery</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>EXPERIENCE AURA APP</h4>
+                <div class="app-buttons" style="display: flex; gap: 10px; margin-top: 15px;">
+                    <a href="#" class="btn-app" style="border: 1px solid var(--card-border); padding: 8px 12px; border-radius: 4px; display: flex; align-items: center; gap: 8px; font-size: 0.75rem; color: #fff; text-decoration: none;"><i class="fa-brands fa-google-play" style="color: var(--gold); font-size: 1rem;"></i> Google Play</a>
+                    <a href="#" class="btn-app" style="border: 1px solid var(--card-border); padding: 8px 12px; border-radius: 4px; display: flex; align-items: center; gap: 8px; font-size: 0.75rem; color: #fff; text-decoration: none;"><i class="fa-brands fa-apple" style="color: var(--gold); font-size: 1rem;"></i> App Store</a>
+                </div>
+                <h4 style="margin-top: 25px;">KEEP IN TOUCH</h4>
+                <div class="social-links" style="display: flex; gap: 15px; margin-top: 10px; font-size: 1.2rem;">
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <div class="guarantee-box" style="display: flex; gap: 15px; align-items: center; margin-bottom: 20px;">
+                    <i class="fa-solid fa-award" style="font-size: 2.2rem; color: var(--gold);"></i>
+                    <div>
+                        <h5 style="color:#fff; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px;">100% ORIGINAL</h5>
+                        <p style="font-size: 0.7rem; color: var(--text-muted);">guarantee for all products at aura.com</p>
+                    </div>
+                </div>
+                <div class="guarantee-box" style="display: flex; gap: 15px; align-items: center;">
+                    <i class="fa-solid fa-arrow-rotate-left" style="font-size: 2.2rem; color: var(--gold);"></i>
+                    <div>
+                        <h5 style="color:#fff; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px;">EASY 14 DAYS RETURN</h5>
+                        <p style="font-size: 0.7rem; color: var(--text-muted);">& exchanges policy for easy shopping</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 <span>AURA</span> Fashion Store. All Rights Reserved. Inspired by premium shopping layouts.</p>
+        </div>
+    </footer>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        // Check customer login session
+        const sessionUser = getSessionUser();
+
+        async function fetchAndRenderCart() {
+            if (!sessionUser) {
+                // If not logged in, show empty cart view and notify
+                document.getElementById('cart-empty-view').style.display = 'block';
+                document.getElementById('cart-container-layout').style.display = 'none';
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}cart/`);
+                if (!response.ok) throw new Error("Failed to load shopping bag");
+
+                const allCartItems = await response.json();
+                // Filter by current customer's name
+                const myCart = allCartItems.filter(item => item.customer_name === sessionUser.full_name);
+
+                if (myCart.length === 0) {
+                    document.getElementById('cart-empty-view').style.display = 'block';
+                    document.getElementById('cart-container-layout').style.display = 'none';
+                    updateGlobalCartBadge(0);
+                } else {
+                    document.getElementById('cart-empty-view').style.display = 'none';
+                    document.getElementById('cart-container-layout').style.display = 'grid';
+                    renderCartItems(myCart);
+                }
+            } catch (err) {
+                console.error(err);
+                showToast("Connection to backend server failed", "error");
+            }
+        }
+
+        function renderCartItems(cartItems) {
+            const list = document.getElementById('cart-items-list');
+            list.innerHTML = '';
+            let subtotal = 0;
+
+            cartItems.forEach(item => {
+                subtotal += item.total_price;
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                
+                // Let's fallback image url based on product name if possible
+                let itemImage = "https://images.unsplash.com/photo-1543087903-1ac2ec7aa8c5?w=500&q=80";
+                if (item.product_name.toLowerCase().includes("jacket")) {
+                    itemImage = "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=500&q=80";
+                } else if (item.product_name.toLowerCase().includes("shirt")) {
+                    itemImage = "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&q=80";
+                } else if (item.product_name.toLowerCase().includes("dress")) {
+                    itemImage = "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=500&q=80";
+                } else if (item.product_name.toLowerCase().includes("coat")) {
+                    itemImage = "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=500&q=80";
+                } else if (item.product_name.toLowerCase().includes("watch")) {
+                    itemImage = "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80";
+                } else if (item.product_name.toLowerCase().includes("sunglasses")) {
+                    itemImage = "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500&q=80";
+                }
+
+                div.innerHTML = `
+                    <img src="${itemImage}" alt="${item.product_name}" class="cart-item-img">
+                    <div class="cart-item-info">
+                        <h4 class="cart-item-name">${item.product_name}</h4>
+                        <p class="cart-item-brand">Price: ₹${item.price.toFixed(0)} each</p>
+                        <p class="cart-item-price">Total: ₹${item.total_price.toFixed(0)}</p>
+                    </div>
+                    <div class="cart-item-qty">
+                        <button class="qty-btn" onclick="updateQuantity(${item.cart_id}, ${item.quantity - 1}, ${item.price})">-</button>
+                        <span class="qty-val">${item.quantity}</span>
+                        <button class="qty-btn" onclick="updateQuantity(${item.cart_id}, ${item.quantity + 1}, ${item.price})">+</button>
+                    </div>
+                    <div class="cart-item-remove" onclick="removeCartItem(${item.cart_id})" title="Remove item">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+
+            document.getElementById('cart-subtotal').textContent = `₹${subtotal.toFixed(0)}`;
+            document.getElementById('cart-total-amount').textContent = `₹${subtotal.toFixed(0)}`;
+            updateGlobalCartBadge(cartItems.length);
+        }
+
+        async function updateQuantity(cartId, newQty, price) {
+            if (newQty <= 0) {
+                removeCartItem(cartId);
+                return;
+            }
+            
+            const payload = {
+                quantity: newQty,
+                price: price,
+                total_price: newQty * price
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}cart/update/${cartId}/`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    fetchAndRenderCart();
+                } else {
+                    showToast("Failed to update quantity", "error");
+                }
+            } catch (err) {
+                console.error(err);
+                showToast("Connection to backend server failed", "error");
+            }
+        }
+
+        async function removeCartItem(cartId) {
+            try {
+                const response = await fetch(`${API_BASE_URL}cart/delete/${cartId}/`, {
+                    method: 'DELETE'
+                });
+
+                if (response.ok) {
+                    showToast("Item removed from your bag", "success");
+                    fetchAndRenderCart();
+                } else {
+                    showToast("Failed to remove item", "error");
+                }
+            } catch (err) {
+                console.error(err);
+                showToast("Connection to backend server failed", "error");
+            }
+        }
+
+        function goToCheckout() {
+            if (!sessionUser) {
+                showToast("Please sign in first", "error");
+                setTimeout(() => window.location.href = 'login.html', 1000);
+                return;
+            }
+            window.location.href = 'checkout.html';
+        }
+
+        window.addEventListener('DOMContentLoaded', fetchAndRenderCart);
+    </script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - AURA</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Dynamic Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo" onclick="location.href='index.html'">AURA</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Shop</a></li>
+            <li><a href="orders.html" class="active">My Orders</a></li>
+            <li><a href="dashboard.html">Admin Panel</a></li>
+        </ul>
+        <div class="nav-icons">
+            <div id="auth-status-container" style="display: flex; align-items: center; gap: 15px;">
+                <a href="login.html" class="btn-gold-outline" style="padding: 8px 18px; font-size: 0.75rem;">Login</a>
+            </div>
+            <div class="cart-icon-wrapper" onclick="location.href='cart.html'">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-badge" id="global-cart-badge">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Orders Workspace -->
+    <section class="section">
+        <div class="section-title-wrapper" style="text-align: left; margin-bottom: 40px;">
+            <p class="section-subtitle">Track Purchases</p>
+            <h2 class="section-title">Order History</h2>
+        </div>
+
+        <!-- Orders Showcase List -->
+        <div id="orders-list-view" class="orders-list" style="display: none;">
+            <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Empty Orders / Logged Out View -->
+        <div id="orders-empty-view" style="text-align: center; padding: 80px 20px;">
+            <i class="fa-solid fa-receipt" style="font-size: 4rem; color: var(--gold); margin-bottom: 25px; animation: pulse 2s infinite;"></i>
+            <h3 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 10px;" id="orders-empty-title">No Orders Found</h3>
+            <p style="color: var(--text-muted); margin-bottom: 30px;" id="orders-empty-desc">You haven't placed any orders yet. Let's find your style!</p>
+            <a href="products.html" class="btn btn-primary" id="orders-empty-btn">Browse Products</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-rich glass-container">
+        <div class="footer-columns">
+            <div class="footer-col">
+                <h4>ONLINE SHOPPING</h4>
+                <ul>
+                    <li><a href="products.html?category=Men%27s+Clothing">Men's Clothing</a></li>
+                    <li><a href="products.html?category=Women%27s+Clothing">Women's Clothing</a></li>
+                    <li><a href="products.html?category=Kids+Clothing">Kids Clothing</a></li>
+                    <li><a href="products.html?category=Softboy+Collection">Softboy Collection</a></li>
+                    <li><a href="products.html?category=Jewellery">Jewellery</a></li>
+                    <li><a href="products.html?category=Accessories">Accessories</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>CUSTOMER POLICIES</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">T&C</a></li>
+                    <li><a href="#">Terms Of Use</a></li>
+                    <li><a href="#">Track Orders</a></li>
+                    <li><a href="#">Shipping & Delivery</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>EXPERIENCE AURA APP</h4>
+                <div class="app-buttons" style="display: flex; gap: 10px; margin-top: 15px;">
+                    <a href="#" class="btn-app" style="border: 1px solid var(--card-border); padding: 8px 12px; border-radius: 4px; display: flex; align-items: center; gap: 8px; font-size: 0.75rem; color: #fff; text-decoration: none;"><i class="fa-brands fa-google-play" style="color: var(--gold); font-size: 1rem;"></i> Google Play</a>
+                    <a href="#" class="btn-app" style="border: 1px solid var(--card-border); padding: 8px 12px; border-radius: 4px; display: flex; align-items: center; gap: 8px; font-size: 0.75rem; color: #fff; text-decoration: none;"><i class="fa-brands fa-apple" style="color: var(--gold); font-size: 1rem;"></i> App Store</a>
+                </div>
+                <h4 style="margin-top: 25px;">KEEP IN TOUCH</h4>
+                <div class="social-links" style="display: flex; gap: 15px; margin-top: 10px; font-size: 1.2rem;">
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <div class="guarantee-box" style="display: flex; gap: 15px; align-items: center; margin-bottom: 20px;">
+                    <i class="fa-solid fa-award" style="font-size: 2.2rem; color: var(--gold);"></i>
+                    <div>
+                        <h5 style="color:#fff; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px;">100% ORIGINAL</h5>
+                        <p style="font-size: 0.7rem; color: var(--text-muted);">guarantee for all products at aura.com</p>
+                    </div>
+                </div>
+                <div class="guarantee-box" style="display: flex; gap: 15px; align-items: center;">
+                    <i class="fa-solid fa-arrow-rotate-left" style="font-size: 2.2rem; color: var(--gold);"></i>
+                    <div>
+                        <h5 style="color:#fff; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px;">EASY 14 DAYS RETURN</h5>
+                        <p style="font-size: 0.7rem; color: var(--text-muted);">& exchanges policy for easy shopping</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 <span>AURA</span> Fashion Store. All Rights Reserved. Inspired by premium shopping layouts.</p>
+        </div>
+    </footer>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        const sessionUser = getSessionUser();
+
+        async function initOrdersPage() {
+            if (!sessionUser) {
+                // Not logged in
+                document.getElementById('orders-empty-title').textContent = "Sign In to View Orders";
+                document.getElementById('orders-empty-desc').textContent = "Please sign in to your AURA customer account to access your purchase history.";
+                document.getElementById('orders-empty-btn').textContent = "Go to Login";
+                document.getElementById('orders-empty-btn').href = "login.html";
+                document.getElementById('orders-empty-view').style.display = 'block';
+                document.getElementById('orders-list-view').style.display = 'none';
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE_URL}orders/`);
+                if (!res.ok) throw new Error("Could not load purchase records");
+
+                const allOrders = await res.json();
+                // Filter by customer name, order by order_id descending (newest first)
+                const myOrders = allOrders
+                    .filter(o => o.customer_name === sessionUser.full_name)
+                    .sort((a, b) => b.order_id - a.order_id);
+
+                if (myOrders.length === 0) {
+                    document.getElementById('orders-empty-title').textContent = "No Orders Found";
+                    document.getElementById('orders-empty-desc').textContent = "You haven't placed any orders yet. Explore our latest styles to checkout!";
+                    document.getElementById('orders-empty-btn').textContent = "Shop Apparel";
+                    document.getElementById('orders-empty-btn').href = "products.html";
+                    document.getElementById('orders-empty-view').style.display = 'block';
+                    document.getElementById('orders-list-view').style.display = 'none';
+                } else {
+                    document.getElementById('orders-empty-view').style.display = 'none';
+                    document.getElementById('orders-list-view').style.display = 'flex';
+                    renderOrders(myOrders);
+                }
+            } catch (err) {
+                console.error(err);
+                showToast("Failed to fetch order history", "error");
+            }
+        }
+
+        function renderOrders(orders) {
+            const list = document.getElementById('orders-list-view');
+            list.innerHTML = '';
+
+            orders.forEach(order => {
+                const card = document.createElement('div');
+                card.className = 'glass-card order-card';
+                
+                // Set delivery class and payment class
+                const payStatusClass = order.payment_status.toLowerCase();
+                const delStatusClass = order.delivery_status.toLowerCase().replace(/\s+/g, '');
+
+                card.innerHTML = `
+                    <div class="order-header">
+                        <div class="order-meta-info">
+                            <h3>Order ID: #${order.order_id}</h3>
+                            <p><i class="fa-regular fa-calendar-days" style="margin-right: 5px;"></i> Placed on: ${order.order_date}</p>
+                        </div>
+                        <div class="order-statuses">
+                            <span class="status-badge ${payStatusClass}">${order.payment_status}</span>
+                            <span class="status-badge ${delStatusClass}">${order.delivery_status}</span>
+                        </div>
+                    </div>
+                    <div class="order-details-grid">
+                        <div class="order-detail-item">
+                            <label>Customer Account</label>
+                            <span>${order.customer_name}</span>
+                        </div>
+                        <div class="order-detail-item">
+                            <label>Payment Method</label>
+                            <span>${order.payment_method}</span>
+                        </div>
+                        <div class="order-detail-item amount">
+                            <label>Order Amount</label>
+                            <span>₹${order.total_amount.toFixed(0)}</span>
+                        </div>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', initOrdersPage);
+    </script>
+</body>
+</html>

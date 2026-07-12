@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - AURA</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo" onclick="location.href='index.html'">AURA</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Shop</a></li>
+            <li><a href="orders.html">My Orders</a></li>
+            <li><a href="dashboard.html">Admin Panel</a></li>
+        </ul>
+        <div class="nav-icons">
+            <div id="auth-status-container" style="display: flex; align-items: center; gap: 15px;">
+                <a href="login.html" class="btn-gold-outline" style="padding: 8px 18px; font-size: 0.75rem;">Login</a>
+            </div>
+            <div class="cart-icon-wrapper" onclick="location.href='cart.html'">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-badge" id="global-cart-badge">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Registration Portal -->
+    <div class="auth-wrapper">
+        <div class="glass-card auth-card" style="max-width: 600px;">
+            <div class="auth-header">
+                <h2>Create Account</h2>
+                <p>Register as an AURA member for an exceptional fashion experience.</p>
+            </div>
+            
+            <form id="register-form">
+                <div class="form-group">
+                    <label class="form-label" for="reg-name">Full Name</label>
+                    <input type="text" id="reg-name" class="form-input" placeholder="e.g. Rahul Sharma" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="reg-email">Email Address</label>
+                    <input type="email" id="reg-email" class="form-input" placeholder="e.g. rahul@gmail.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="reg-phone">Phone Number</label>
+                    <input type="tel" id="reg-phone" class="form-input" placeholder="e.g. 9876543210" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="reg-address">Delivery Address</label>
+                    <input type="text" id="reg-address" class="form-input" placeholder="e.g. KPHB Colony" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="reg-city">City</label>
+                    <input type="text" id="reg-city" class="form-input" placeholder="e.g. Hyderabad" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Register Now</button>
+                </div>
+            </form>
+            
+            <div class="form-footer">
+                <p>Already have an account? <a href="login.html">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-rich glass-container">
+        <div class="footer-columns">
+            <div class="footer-col">
+                <h4>ONLINE SHOPPING</h4>
+                <ul>
+                    <li><a href="products.html?category=Men%27s+Clothing">Men's Clothing</a></li>
+                    <li><a href="products.html?category=Women%27s+Clothing">Women's Clothing</a></li>
+                    <li><a href="products.html?category=Kids+Clothing">Kids Clothing</a></li>
+                    <li><a href="products.html?category=Softboy+Collection">Softboy Collection</a></li>
+                    <li><a href="products.html?category=Jewellery">Jewellery</a></li>
+                    <li><a href="products.html?category=Accessories">Accessories</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>CUSTOMER POLICIES</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">T&C</a></li>
+                    <li><a href="#">Terms Of Use</a></li>
+                    <li><a href="#">Track Orders</a></li>
+                    <li><a href="#">Shipping & Delivery</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>EXPERIENCE AURA APP</h4>
+                <div class="app-buttons" style="display: flex; gap: 10px; margin-top: 15px;">
+                    <a href="#" class="btn-app" style="border: 1px solid var(--card-border); padding: 8px 12px; border-radius: 4px; display: flex; align-items: center; gap: 8px; font-size: 0.75rem; color: #fff; text-decoration: none;"><i class="fa-brands fa-google-play" style="color: var(--gold); font-size: 1rem;"></i> Google Play</a>
+                    <a href="#" class="btn-app" style="border: 1px solid var(--card-border); padding: 8px 12px; border-radius: 4px; display: flex; align-items: center; gap: 8px; font-size: 0.75rem; color: #fff; text-decoration: none;"><i class="fa-brands fa-apple" style="color: var(--gold); font-size: 1rem;"></i> App Store</a>
+                </div>
+                <h4 style="margin-top: 25px;">KEEP IN TOUCH</h4>
+                <div class="social-links" style="display: flex; gap: 15px; margin-top: 10px; font-size: 1.2rem;">
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <div class="guarantee-box" style="display: flex; gap: 15px; align-items: center; margin-bottom: 20px;">
+                    <i class="fa-solid fa-award" style="font-size: 2.2rem; color: var(--gold);"></i>
+                    <div>
+                        <h5 style="color:#fff; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px;">100% ORIGINAL</h5>
+                        <p style="font-size: 0.7rem; color: var(--text-muted);">guarantee for all products at aura.com</p>
+                    </div>
+                </div>
+                <div class="guarantee-box" style="display: flex; gap: 15px; align-items: center;">
+                    <i class="fa-solid fa-arrow-rotate-left" style="font-size: 2.2rem; color: var(--gold);"></i>
+                    <div>
+                        <h5 style="color:#fff; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px;">EASY 14 DAYS RETURN</h5>
+                        <p style="font-size: 0.7rem; color: var(--text-muted);">& exchanges policy for easy shopping</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 <span>AURA</span> Fashion Store. All Rights Reserved. Inspired by premium shopping layouts.</p>
+        </div>
+    </footer>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fullName = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const phone = document.getElementById('reg-phone').value.trim();
+            const address = document.getElementById('reg-address').value.trim();
+            const city = document.getElementById('reg-city').value.trim();
+            
+            const payload = {
+                full_name: fullName,
+                email: email,
+                phone: phone,
+                address: address,
+                city: city
+            };
+            
+            try {
+                // Register via API
+                const response = await fetch(`${API_BASE_URL}customers/add/`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showToast("Registration successful!", "success");
+                    // Auto login the newly registered user
+                    const customerId = data.customer_id;
+                    localStorage.setItem('aura_user', JSON.stringify({
+                        role: 'customer',
+                        customer_id: customerId,
+                        full_name: fullName,
+                        email: email,
+                        phone: phone,
+                        address: address,
+                        city: city
+                    }));
+                    setTimeout(() => window.location.href = 'products.html', 1500);
+                } else {
+                    showToast(data.error || "Registration failed", "error");
+                }
+            } catch (err) {
+                console.error(err);
+                showToast("Connection to backend API failed.", "error");
+            }
+        });
+    </script>
+</body>
+</html>

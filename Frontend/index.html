@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA - Premium Fashion Store</title>
+    <!-- Font Awesome for premium icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Dynamic Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo" onclick="location.href='index.html'">AURA</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="products.html">Shop</a></li>
+            <li><a href="orders.html">My Orders</a></li>
+            <li><a href="dashboard.html">Admin Panel</a></li>
+        </ul>
+        <div class="nav-icons">
+            <div id="auth-status-container" style="display: flex; align-items: center; gap: 15px;">
+                <!-- Filled dynamically by script.js -->
+                <a href="login.html" class="btn-gold-outline" style="padding: 8px 18px; font-size: 0.75rem;">Login</a>
+            </div>
+            <div class="cart-icon-wrapper" onclick="location.href='cart.html'">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-badge" id="global-cart-badge">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Banner Slider -->
+    <header class="hero-slider">
+        <!-- Slide 1 -->
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600&q=80');">
+            <div class="slide-content">
+                <p class="slide-subtitle">Summer Collection 2026</p>
+                <h1 class="slide-title">ELEGANCE IN EVERY DETAIL</h1>
+                <a href="products.html" class="btn btn-primary">Discover Shop</a>
+            </div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600&q=80');">
+            <div class="slide-content">
+                <p class="slide-subtitle">Exquisite Accessories</p>
+                <h1 class="slide-title">THE ART OF MINIMALISM</h1>
+                <a href="products.html?category=Accessories" class="btn btn-primary">View Collection</a>
+            </div>
+        </div>
+        <!-- Slide 3 -->
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600&q=80');">
+            <div class="slide-content">
+                <p class="slide-subtitle">Exclusive Designs</p>
+                <h1 class="slide-title">MODERN URBAN CHIC</h1>
+                <a href="products.html" class="btn btn-primary">Shop New Arrivals</a>
+            </div>
+        </div>
+        
+        <!-- Slider Navigation Dots -->
+        <div style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 10;">
+            <span class="slider-dot active" onclick="setSlide(0)" style="width: 10px; height: 10px; border-radius: 50%; background: #ffffff; cursor: pointer; opacity: 0.5; transition: var(--transition);"></span>
+            <span class="slider-dot" onclick="setSlide(1)" style="width: 10px; height: 10px; border-radius: 50%; background: #ffffff; cursor: pointer; opacity: 0.5; transition: var(--transition);"></span>
+            <span class="slider-dot" onclick="setSlide(2)" style="width: 10px; height: 10px; border-radius: 50%; background: #ffffff; cursor: pointer; opacity: 0.5; transition: var(--transition);"></span>
+        </div>
+    </header>
+
+    <!-- Search Section -->
+    <section class="section" style="padding-top: 50px; padding-bottom: 0;">
+        <div class="search-container">
+            <input type="text" id="home-search-input" class="search-input" placeholder="Search for apparel, brands, accessories...">
+            <i class="fa-solid fa-magnifying-glass search-icon" id="home-search-trigger" style="cursor: pointer; pointer-events: all;"></i>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section">
+        <div class="section-title-wrapper">
+            <p class="section-subtitle">Curated Categories</p>
+            <h2 class="section-title">Shop By Department</h2>
+        </div>
+        <div class="category-grid" id="home-categories-grid">
+            <!-- Will load categories dynamically -->
+            <div class="category-card" onclick="location.href='products.html?category=Men%27s+Clothing'">
+                <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=600&q=80" alt="Men's" class="category-img">
+                <div class="category-overlay">
+                    <h3 class="category-name">Men's Clothing</h3>
+                    <p class="category-desc">Shirts, Jackets, Denim & Casuals</p>
+                </div>
+            </div>
+            <div class="category-card" onclick="location.href='products.html?category=Women%27s+Clothing'">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=80" alt="Women's" class="category-img">
+                <div class="category-overlay">
+                    <h3 class="category-name">Women's Clothing</h3>
+                    <p class="category-desc">Dresses, Skirts, Ethnic & Outerwear</p>
+                </div>
+            </div>
+            <div class="category-card" onclick="location.href='products.html?category=Accessories'">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80" alt="Accessories" class="category-img">
+                <div class="category-overlay">
+                    <h3 class="category-name">Accessories</h3>
+                    <p class="category-desc">Luxury Watches, Bags, Shades & Belts</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="section" style="background: rgba(255, 255, 255, 0.01); border-top: 1px solid var(--card-border);">
+        <div class="section-title-wrapper">
+            <p class="section-subtitle">Aura Exclusives</p>
+            <h2 class="section-title">Trending Now</h2>
+        </div>
+        <div class="products-grid" id="home-featured-products">
+            <!-- Loaded dynamically by script.js -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-rich glass-container">
+        <div class="footer-columns">
+            <div class="footer-col">
+                <h4>ONLINE SHOPPING</h4>
+                <ul>
+                    <li><a href="products.html?category=Men%27s+Clothing">Men's Clothing</a></li>
+                    <li><a href="products.html?category=Women%27s+Clothing">Women's Clothing</a></li>
+                    <li><a href="products.html?category=Kids+Clothing">Kids Clothing</a></li>
+                    <li><a href="products.html?category=Softboy+Collection">Softboy Collection</a></li>
+                    <li><a href="products.html?category=Jewellery">Jewellery</a></li>
+                    <li><a href="products.html?category=Accessories">Accessories</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>CUSTOMER POLICIES</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">T&C</a></li>
+                    <li><a href="#">Terms Of Use</a></li>
+                    <li><a href="#">Track Orders</a></li>
+                    <li><a href="#">Shipping & Delivery</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>EXPERIENCE AURA APP</h4>
+                <div class="app-buttons" style="display: flex; gap: 10px; margin-top: 15px;">
+                    <a href="#" class="btn-app" style="border: 1px solid var(--card-border); padding: 8px 12px; border-radius: 4px; display: flex; align-items: center; gap: 8px; font-size: 0.75rem; color: #fff;"><i class="fa-brands fa-google-play" style="color: var(--gold); font-size: 1rem;"></i> Google Play</a>
+                    <a href="#" class="btn-app" style="border: 1px solid var(--card-border); padding: 8px 12px; border-radius: 4px; display: flex; align-items: center; gap: 8px; font-size: 0.75rem; color: #fff;"><i class="fa-brands fa-apple" style="color: var(--gold); font-size: 1rem;"></i> App Store</a>
+                </div>
+                <h4 style="margin-top: 25px;">KEEP IN TOUCH</h4>
+                <div class="social-links" style="display: flex; gap: 15px; margin-top: 10px; font-size: 1.2rem;">
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <div class="guarantee-box" style="display: flex; gap: 15px; align-items: center; margin-bottom: 20px;">
+                    <i class="fa-solid fa-award" style="font-size: 2.2rem; color: var(--gold);"></i>
+                    <div>
+                        <h5 style="color:#fff; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px;">100% ORIGINAL</h5>
+                        <p style="font-size: 0.7rem; color: var(--text-muted);">guarantee for all products at aura.com</p>
+                    </div>
+                </div>
+                <div class="guarantee-box" style="display: flex; gap: 15px; align-items: center;">
+                    <i class="fa-solid fa-arrow-rotate-left" style="font-size: 2.2rem; color: var(--gold);"></i>
+                    <div>
+                        <h5 style="color:#fff; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px;">EASY 14 DAYS RETURN</h5>
+                        <p style="font-size: 0.7rem; color: var(--text-muted);">& exchanges policy for easy shopping</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 <span>AURA</span> Fashion Store. All Rights Reserved. Inspired by premium shopping layouts.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+    <script>
+        // Banner Slider Logic
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+            currentSlide = index;
+        }
+        
+        function setSlide(index) {
+            showSlide(index);
+        }
+        
+        setInterval(() => {
+            let next = (currentSlide + 1) % slides.length;
+            showSlide(next);
+        }, 5000);
+
+        // Search trigger
+        document.getElementById('home-search-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const q = e.target.value.trim();
+                if (q) window.location.href = `products.html?search=${encodeURIComponent(q)}`;
+            }
+        });
+        document.getElementById('home-search-trigger').addEventListener('click', () => {
+            const q = document.getElementById('home-search-input').value.trim();
+            if (q) window.location.href = `products.html?search=${encodeURIComponent(q)}`;
+        });
+    </script>
+</body>
+</html>

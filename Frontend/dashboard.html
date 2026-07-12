@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - AURA</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo" onclick="location.href='index.html'">AURA</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Shop</a></li>
+            <li><a href="orders.html">My Orders</a></li>
+            <li><a href="dashboard.html" class="active">Admin Panel</a></li>
+        </ul>
+        <div class="nav-icons">
+            <div id="auth-status-container" style="display: flex; align-items: center; gap: 15px;">
+                <a href="login.html" class="btn-gold-outline" style="padding: 8px 18px; font-size: 0.75rem;">Login</a>
+            </div>
+            <div class="cart-icon-wrapper" onclick="location.href='cart.html'">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-badge" id="global-cart-badge">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Workstation (Secured Layout) -->
+    <section class="section" id="admin-unauthorized-view" style="display: none; text-align: center; padding: 120px 20px;">
+        <i class="fa-solid fa-user-lock" style="font-size: 5rem; color: var(--danger); margin-bottom: 25px; animation: pulse 2s infinite;"></i>
+        <h2 style="font-family: var(--font-heading); font-size: 2.2rem; margin-bottom: 12px; color: #fff;">Unauthorized Access</h2>
+        <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto 30px auto;">You must log in using an administrator account to view the management control dashboard panels.</p>
+        <a href="login.html" class="btn btn-primary">Sign In as Admin</a>
+    </section>
+
+    <section class="section" id="admin-main-view" style="display: none;">
+        <div class="dashboard-layout">
+            <!-- Sidebar Panel Selector -->
+            <aside class="glass-container dashboard-sidebar">
+                <h3 style="font-family: var(--font-heading); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px; text-align: center; margin-bottom: 15px; border-bottom: 1px solid var(--card-border); padding-bottom: 15px; color: var(--gold);">Management</h3>
+                <div class="sidebar-tab active" onclick="switchTab('customers', this)">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Customers</span>
+                </div>
+                <div class="sidebar-tab" onclick="switchTab('categories', this)">
+                    <i class="fa-solid fa-tags"></i>
+                    <span>Categories</span>
+                </div>
+                <div class="sidebar-tab" onclick="switchTab('products', this)">
+                    <i class="fa-solid fa-shirt"></i>
+                    <span>Products</span>
+                </div>
+                <div class="sidebar-tab" onclick="switchTab('orders', this)">
+                    <i class="fa-solid fa-truck-ramp-box"></i>
+                    <span>Orders</span>
+                </div>
+            </aside>
+
+            <!-- Dashboard Content Panels -->
+            <div class="glass-container dashboard-content-panel">
+                
+                <!-- CUSTOMER PANEL -->
+                <div id="panel-customers" class="admin-panel-div">
+                    <div class="panel-header">
+                        <h2>Customers Database</h2>
+                        <button class="btn btn-primary" onclick="openCustomerModal('add')"><i class="fa-solid fa-user-plus" style="margin-right: 8px;"></i>Add Customer</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Full Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Address</th>
+                                    <th>City</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body-customers">
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- CATEGORY PANEL -->
+                <div id="panel-categories" class="admin-panel-div" style="display: none;">
+                    <div class="panel-header">
+                        <h2>Categories Directory</h2>
+                        <button class="btn btn-primary" onclick="openCategoryModal('add')"><i class="fa-solid fa-plus" style="margin-right: 8px;"></i>Add Category</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Category Name</th>
+                                    <th>Description</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body-categories">
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- PRODUCT PANEL -->
+                <div id="panel-products" class="admin-panel-div" style="display: none;">
+                    <div class="panel-header">
+                        <h2>Products Catalog</h2>
+                        <button class="btn btn-primary" onclick="openProductModal('add')"><i class="fa-solid fa-square-plus" style="margin-right: 8px;"></i>Add Product</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Image</th>
+                                    <th>Product Name</th>
+                                    <th>Category</th>
+                                    <th>Brand</th>
+                                    <th>Specs (Size/Color)</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body-products">
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ORDER PANEL -->
+                <div id="panel-orders" class="admin-panel-div" style="display: none;">
+                    <div class="panel-header">
+                        <h2>Order Log Book</h2>
+                    </div>
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer Name</th>
+                                    <th>Date</th>
+                                    <th>Method</th>
+                                    <th>Payment Status</th>
+                                    <th>Delivery Status</th>
+                                    <th>Total Amount</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body-orders">
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals Workspace -->
+
+    <!-- Customer Add/Edit Modal -->
+    <div class="modal-overlay" id="modal-customer-overlay">
+        <div class="glass-card modal-card">
+            <span class="close-modal" onclick="closeAllModals()">&times;</span>
+            <h3 class="summary-title" id="cust-modal-title" style="border-bottom: none; margin-bottom: 20px;">Customer Profile</h3>
+            <form id="cust-modal-form">
+                <input type="hidden" id="cust-modal-id">
+                <div class="form-group">
+                    <label class="form-label" for="cust-form-name">Full Name</label>
+                    <input type="text" id="cust-form-name" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="cust-form-email">Email Address</label>
+                    <input type="email" id="cust-form-email" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="cust-form-phone">Phone Number</label>
+                    <input type="tel" id="cust-form-phone" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="cust-form-address">Address</label>
+                    <input type="text" id="cust-form-address" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="cust-form-city">City</label>
+                    <input type="text" id="cust-form-city" class="form-input" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 15px;">Save Profile</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Category Add/Edit Modal -->
+    <div class="modal-overlay" id="modal-category-overlay">
+        <div class="glass-card modal-card">
+            <span class="close-modal" onclick="closeAllModals()">&times;</span>
+            <h3 class="summary-title" id="cat-modal-title" style="border-bottom: none; margin-bottom: 20px;">Product Category</h3>
+            <form id="cat-modal-form">
+                <input type="hidden" id="cat-modal-id">
+                <div class="form-group">
+                    <label class="form-label" for="cat-form-name">Category Name</label>
+                    <input type="text" id="cat-form-name" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="cat-form-desc">Description</label>
+                    <input type="text" id="cat-form-desc" class="form-input" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 15px;">Save Category</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Product Add/Edit Modal -->
+    <div class="modal-overlay" id="modal-product-overlay">
+        <div class="glass-card modal-card">
+            <span class="close-modal" onclick="closeAllModals()">&times;</span>
+            <h3 class="summary-title" id="prod-modal-title" style="border-bottom: none; margin-bottom: 20px;">Fashion Product</h3>
+            <form id="prod-modal-form">
+                <input type="hidden" id="prod-modal-id">
+                <div class="form-group">
+                    <label class="form-label" for="prod-form-name">Product Name</label>
+                    <input type="text" id="prod-form-name" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="prod-form-category">Category</label>
+                    <select id="prod-form-category" class="form-input" style="background: rgba(0,0,0,0.5);" required>
+                        <!-- Filled dynamically -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="prod-form-brand">Brand</label>
+                    <input type="text" id="prod-form-brand" class="form-input" required>
+                </div>
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <label class="form-label" for="prod-form-size">Size</label>
+                        <input type="text" id="prod-form-size" class="form-input" placeholder="e.g. L, XL, Medium" required>
+                    </div>
+                    <div>
+                        <label class="form-label" for="prod-form-color">Color</label>
+                        <input type="text" id="prod-form-color" class="form-input" placeholder="e.g. Blue, Gold" required>
+                    </div>
+                </div>
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <label class="form-label" for="prod-form-price">Price (₹)</label>
+                        <input type="number" id="prod-form-price" class="form-input" required>
+                    </div>
+                    <div>
+                        <label class="form-label" for="prod-form-stock">Stock Qty</label>
+                        <input type="number" id="prod-form-stock" class="form-input" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="prod-form-image">Product Image URL</label>
+                    <input type="url" id="prod-form-image" class="form-input" placeholder="https://images.unsplash.com/..." required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 15px;">Save Product</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Edit Modal -->
+    <div class="modal-overlay" id="modal-order-overlay">
+        <div class="glass-card modal-card">
+            <span class="close-modal" onclick="closeAllModals()">&times;</span>
+            <h3 class="summary-title" id="order-modal-title" style="border-bottom: none; margin-bottom: 20px;">Modify Order #</h3>
+            <form id="order-modal-form">
+                <input type="hidden" id="order-modal-id">
+                <div class="form-group">
+                    <label class="form-label" for="order-form-payment">Payment Status</label>
+                    <select id="order-form-payment" class="form-input" style="background: rgba(0,0,0,0.5);" required>
+                        <option value="Pending">Pending</option>
+                        <option value="Paid">Paid</option>
+                        <option value="Failed">Failed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="order-form-delivery">Delivery Status</label>
+                    <select id="order-form-delivery" class="form-input" style="background: rgba(0,0,0,0.5);" required>
+                        <option value="Processing">Processing</option>
+                        <option value="Shipped">Shipped</option>
+                        <option value="Out for Delivery">Out for Delivery</option>
+                        <option value="Delivered">Delivered</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 15px;">Update Statuses</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-rich glass-container">
+        <div class="footer-columns">
+            <div class="footer-col">
+                <h4>ONLINE SHOPPING</h4>
+                <ul>
+                    <li><a href="products.html?category=Men%27s+Clothing">Men's Clothing</a></li>
+                    <li><a href="products.html?category=Women%27s+Clothing">Women's Clothing</a></li>
+                    <li><a href="products.html?category=Kids+Clothing">Kids Clothing</a></li>
+                    <li><a href="products.html?category=Softboy+Collection">Softboy Collection</a></li>
+                    <li><a href="products.html?category=Jewellery">Jewellery</a></li>
+                    <li><a href="products.html?category=Accessories">Accessories</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>CUSTOMER POLICIES</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">T&C</a></li>
+                    <li><a href="#">Terms Of Use</a></li>
+                    <li><a href="#">Track Orders</a></li>
+                    <li><a href="#">Shipping & Delivery</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>EXPERIENCE AURA APP</h4>
+                <div class="app-buttons" style="display: flex; gap: 10px; margin-top: 15px;">
+                    <a href="#" class="btn-app" style="border: 1px solid var(--card-border); padding: 8px 12px; border-radius: 4px; display: flex; align-items: center; gap: 8px; font-size: 0.75rem; color: #fff; text-decoration: none;"><i class="fa-brands fa-google-play" style="color: var(--gold); font-size: 1rem;"></i> Google Play</a>
+                    <a href="#" class="btn-app" style="border: 1px solid var(--card-border); padding: 8px 12px; border-radius: 4px; display: flex; align-items: center; gap: 8px; font-size: 0.75rem; color: #fff; text-decoration: none;"><i class="fa-brands fa-apple" style="color: var(--gold); font-size: 1rem;"></i> App Store</a>
+                </div>
+                <h4 style="margin-top: 25px;">KEEP IN TOUCH</h4>
+                <div class="social-links" style="display: flex; gap: 15px; margin-top: 10px; font-size: 1.2rem;">
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="social-icon" style="color: var(--text-muted); transition: var(--transition);"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <div class="guarantee-box" style="display: flex; gap: 15px; align-items: center; margin-bottom: 20px;">
+                    <i class="fa-solid fa-award" style="font-size: 2.2rem; color: var(--gold);"></i>
+                    <div>
+                        <h5 style="color:#fff; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px;">100% ORIGINAL</h5>
+                        <p style="font-size: 0.7rem; color: var(--text-muted);">guarantee for all products at aura.com</p>
+                    </div>
+                </div>
+                <div class="guarantee-box" style="display: flex; gap: 15px; align-items: center;">
+                    <i class="fa-solid fa-arrow-rotate-left" style="font-size: 2.2rem; color: var(--gold);"></i>
+                    <div>
+                        <h5 style="color:#fff; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px;">EASY 14 DAYS RETURN</h5>
+                        <p style="font-size: 0.7rem; color: var(--text-muted);">& exchanges policy for easy shopping</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 <span>AURA</span> Fashion Store. All Rights Reserved. Inspired by premium shopping layouts.</p>
+        </div>
+    </footer>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script src="dashboard.js" defer></script>
+</body>
+</html>
